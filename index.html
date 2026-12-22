@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.A.P A1 MS Steel - Catalog</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --ink: #141923;
+      --muted: #5c667a;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #d97706;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --danger: #b91c1c;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    .live-banner {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--ok);
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .live-banner.show { display: flex; }
+    .live-banner button {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(23, 37, 84, 0.18);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #ffffff;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      border: 2px solid rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 0.8rem; opacity: 0.88; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    .btn-light { background: #fff; color: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .container {
+      max-width: 980px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .cat-chip {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cat-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .design-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #e9eef5;
+      overflow: hidden;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--ok);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .badge-cat {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(20, 25, 35, 0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .card-body {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .design-title { font-size: 0.98rem; font-weight: 700; }
+    .design-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .card-admin-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .admin-panel {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.08);
+    }
+    .admin-panel.open { display: block; }
+
+    .admin-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+    .tab-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .field input, .field select {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .cat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 400px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+
+    .modal h3 { margin-bottom: 6px; font-size: 1.1rem; }
+    .modal p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+
+    .otp-row { display: flex; gap: 8px; }
+    .otp-row input { flex: 1; }
+
+    .msg { font-size: 0.82rem; margin-top: 6px; font-weight: 600; }
+    .msg.err { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Customer Update Banner -->
+  <div id="liveBanner" class="live-banner">
+    <span id="liveBannerText">नया अपडेट आया है! कैटलॉग ताज़ा हो गया है।</span>
+    <button type="button" onclick="dismissBanner()">ठीक है</button>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div id="brandLogoBox" class="brand-logo">RAP</div>
+        <div>
+          <div id="brandName" class="brand-title">R.A.P A1 MS Steel</div>
+          <div class="brand-sub">Iron &amp; Steel Fabrication Catalog</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="syncStatus" class="sync-pill">Local Mode</span>
+        <button id="adminBtn" type="button" class="btn-light btn-sm" onclick="onAdminButtonClick()">
+          Admin Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Admin Panel (Visible only after Admin OTP + Special Password login) -->
+    <section id="adminPanel" class="admin-panel">
+      <div class="admin-top">
+        <div>
+          <strong>Admin Mode Active</strong>
+          <div class="design-meta">यहाँ से फ़ोटो, कैटेगरी, लोगो और पासवर्ड बदलें</div>
+        </div>
+        <button type="button" class="btn-outline btn-sm" onclick="logoutAdmin()">Admin Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="tabPhoto" onclick="switchTab('tabPhoto')">फ़ोटो / डिज़ाइन</button>
+        <button type="button" class="tab-btn" data-tab="tabCat" onclick="switchTab('tabCat')">कैटेगरी</button>
+        <button type="button" class="tab-btn" data-tab="tabBrand" onclick="switchTab('tabBrand')">लोगो व नाम</button>
+        <button type="button" class="tab-btn" data-tab="tabSec" onclick="switchTab('tabSec')">पासवर्ड / Cloud</button>
+      </div>
+
+      <!-- Tab 1: Add / Edit Design -->
+      <div id="tabPhoto" class="admin-tab">
+        <form id="designForm" onsubmit="saveDesign(event)">
+          <input type="hidden" id="editDesignId" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="designTitle">डिज़ाइन का नाम / विवरण</label>
+              <input id="designTitle" type="text" placeholder="जैसे: Modern Main Gate MS-102" required />
+            </div>
+            <div class="field">
+              <label for="designCategory">कैटेगरी</label>
+              <select id="designCategory" required></select>
+            </div>
+            <div class="field">
+              <label for="designPhoto">फ़ोटो चुनें (Auto Compress)</label>
+              <input id="designPhoto" type="file" accept="image/*" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn-primary" id="saveDesignBtn">फ़ोटो सेव करें</button>
+            <button type="button" class="btn-outline" onclick="resetDesignForm()">Cancel</button>
+          </div>
+          <div id="designMsg" class="msg"></div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Categories -->
+      <div id="tabCat" class="admin-tab" style="display:none;">
+        <div class="otp-row" style="max-width:360px;">
+          <input id="newCatInput" type="text" placeholder="नई कैटेगरी (जैसे: Grill, Stair)" />
+          <button type="button" class="btn-primary" onclick="addCategory()">जोड़ें</button>
+        </div>
+        <div id="adminCatList" class="cat-list"></div>
+      </div>
+
+      <!-- Tab 3: Brand Logo & Name -->
+      <div id="tabBrand" class="admin-tab" style="display:none;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="brandNameInput">ऐप / कंपनी का नाम</label>
+            <input id="brandNameInput" type="text" />
+          </div>
+          <div class="field">
+            <label for="brandLogoInput">नया Logo / DP अपलोड करें</label>
+            <input id="brandLogoInput" type="file" accept="image/*" />
+          </div>
+        </div>
+        <button type="button" class="btn-primary" onclick="saveBranding()">Branding सेव करें</button>
+        <div id="brandMsg" class="msg"></div>
+      </div>
+
+      <!-- Tab 4: Admin Password & Firebase Config -->
+      <div id="tabSec" class="admin-tab" style="display:none;">
+        <div class="form-grid">
+          <div class="field">
+            <label for="newAdminPass">नया Special Admin Password</label>
+            <input id="newAdminPass" type="text" placeholder="नया पासवर्ड लिखें" />
+          </div>
+        </div>
+        <button type="button" class="btn-accent btn-sm" onclick="updateAdminPassword()">पासवर्ड बदलें</button>
+        <div id="passMsg" class="msg"></div>
+
+        <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+
+        <div class="field">
+          <label for="firebaseConfigInput">Firebase Config JSON (लाइव Multi-Device Sync के लिए)</label>
+          <input
+            id="firebaseConfigInput"
+            type="text"
+            placeholder='{"apiKey":"...","projectId":"..."}'
+          />
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="saveFirebaseConfig()">Firebase कनेक्ट करें</button>
+        <div id="fbMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Direct Customer Category Bar (No login required) -->
+    <div id="categoryBar" class="cat-bar"></div>
+
+    <!-- Catalog Grid -->
+    <div id="catalogGrid" class="grid"></div>
+  </main>
+
+  <!-- Admin-Only Login Modal (Mobile + OTP + Special Admin Password) -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Admin Login</h3>
+      <p>कस्टमर के लिए लॉगिन ज़रूरी नहीं है। यह लॉगिन केवल Admin के लिए है।</p>
+
+      <div class="field">
+        <label for="adminPhone">Admin मोबाइल नंबर (10 अंक)</label>
+        <div class="otp-row">
+          <input id="adminPhone" type="tel" maxlength="10" placeholder="9876543210" />
+          <button type="button" class="btn-outline btn-sm" onclick="sendDemoOtp()">OTP भेजें</button>
+        </div>
+      </div>
+
+      <div id="otpHint" class="msg ok"></div>
+
+      <div class="field">
+        <label for="adminOtp">OTP कोड</label>
+        <input id="adminOtp" type="text" maxlength="6" placeholder="4-अंकों का OTP" />
+      </div>
+
+      <div class="field">
+        <label for="adminSpecialPass">Special Admin Password (Default: RAP123)</label>
+        <input id="adminSpecialPass" type="password" placeholder="RAP123" />
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+        <button type="button" class="btn-outline" onclick="closeAdminModal()">बंद करें</button>
+        <button type="button" class="btn-primary" onclick="verifyAdminLogin()">Login</button>
+      </div>
+      <div id="loginErr" class="msg err"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "rap_a1_ms_steel_state_v1";
+    const FB_CFG_KEY = "rap_a1_ms_steel_fb_cfg_v1";
+    const NEW_WINDOW_MS = 48 * 60 * 60 * 1000;
+
+    const DEFAULT_STATE = {
+      brandName: "R.A.P A1 MS Steel",
+      brandLogo: "",
+      adminPassword: "RAP123",
+      categories: ["Gate", "Railing", "Chhajja", "Window"],
+      lastUpdatedAt: Date.now(),
+      designs: [
+        {
+          id: "d-gate-1",
+          title: "Royal Laser Cut Main Gate",
+          category: "Gate",
+          image: makeSampleSvg("MAIN GATE", "#1e3a8a", "#93c5fd"),
+          createdAt: Date.now() - 2 * 60 * 60 * 1000
+        },
+        {
+          id: "d-rail-1",
+          title: "Glass & MS Balcony Railing",
+          category: "Railing",
+          image: makeSampleSvg("RAILING", "#0f766e", "#99f6e4"),
+          createdAt: Date.now() - 8 * 60 * 60 * 1000
+        },
+        {
+          id: "d-chhaj-1",
+          title: "Modern Louver Chhajja",
+          category: "Chhajja",
+          image: makeSampleSvg("CHHAJJA", "#b45309", "#fde68a"),
+          createdAt: Date.now() - 3 * 24 * 60 * 60 * 1000
+        },
+        {
+          id: "d-win-1",
+          title: "Designer Safety Window Grill",
+          category: "Window",
+          image: makeSampleSvg("WINDOW", "#374151", "#d1d5db"),
+          createdAt: Date.now() - 4 * 24 * 60 * 60 * 1000
+        }
+      ]
+    };
+
+    function makeSampleSvg(label, bg, fg) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="${bg}"/>
+        <rect x="45" y="45" width="510" height="360" rx="18" fill="none" stroke="${fg}" stroke-width="4" stroke-dasharray="10 8"/>
+        <text x="300" y="215" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="bold">${label}</text>
+        <text x="300" y="255" text-anchor="middle" fill="${fg}" font-family="sans-serif" font-size="18">R.A.P A1 MS Steel Sample</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    let state = loadLocalState();
+    let selectedCategory = "All";
+    let isAdminLoggedIn = false;
+    let generatedOtp = "";
+    let firestoreDocRef = null;
+    let firestoreUnsub = null;
+    let initialSnapshotDone = false;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          categories: Array.isArray(parsed.categories) && parsed.categories.length
+            ? parsed.categories
+            : structuredClone(DEFAULT_STATE.categories),
+          designs: Array.isArray(parsed.designs) ? parsed.designs : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveLocalState(nextState) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+    }
+
+    async function persistState(nextState, alertMessage) {
+      nextState.lastUpdatedAt = Date.now();
+      state = nextState;
+      saveLocalState(state);
+      renderAll();
+
+      if (firestoreDocRef) {
+        try {
+          await firestoreDocRef.set(state);
+        } catch (err) {
+          console.error(err);
+          showToast("Cloud sync में समस्या आई, local सेव हुआ");
+          return;
+        }
+      }
+      if (alertMessage) showToast(alertMessage);
+    }
+
+    function renderAll() {
+      renderBrand();
+      renderCategoryBar();
+      renderCatalog();
+      if (isAdminLoggedIn) {
+        renderAdminCategorySelect();
+        renderAdminCategoryTags();
+        document.getElementById("brandNameInput").value = state.brandName;
+      }
+    }
+
+    function renderBrand() {
+      document.title = `${state.brandName} - Catalog`;
+      document.getElementById("brandName").textContent = state.brandName;
+      const logoBox = document.getElementById("brandLogoBox");
+      if (state.brandLogo) {
+        logoBox.innerHTML = `<img src="${state.brandLogo}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" />`;
+      } else {
+        const initials = (state.brandName || "RAP")
+          .split(/\s+/)
+          .slice(0, 2)
+          .map(w => w[0] || "")
+          .join("")
+          .toUpperCase() || "RAP";
+        logoBox.textContent = initials;
+      }
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById("categoryBar");
+      const cats = ["All", ...state.categories];
+      bar.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-chip ${selectedCategory === cat ? "active" : ""}`;
+        btn.textContent = cat === "All" ? "सभी (All)" : cat;
+        btn.onclick = () => {
+          selectedCategory = cat;
+          renderCategoryBar();
+          renderCatalog();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function isNewDesign(design) {
+      const ts = design.updatedAt || design.createdAt || 0;
+      return Date.now() - ts <= NEW_WINDOW_MS;
+    }
+
+    function formatTimeAgo(ts) {
+      if (!ts) return "";
+      const mins = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+      if (mins < 60) return `${mins} मि. पहले`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs} घंटे पहले`;
+      const days = Math.floor(hrs / 24);
+      return `${days} दिन पहले`;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const list = selectedCategory === "All"
+        ? state.designs
+        : state.designs.filter(d => d.category === selectedCategory);
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">इस कैटेगरी में अभी कोई डिज़ाइन नहीं है।</div>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "design-card";
+        const newBadge = isNewDesign(item)
+          ? `<span class="badge-new">NEW / नया</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="img-wrap">
+            <img src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            ${newBadge}
+            <span class="badge-cat">${escapeHtml(item.category)}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="design-title">${escapeHtml(item.title)}</div>
+              <div class="design-meta">${formatTimeAgo(item.updatedAt || item.createdAt)}</div>
+            </div>
+            ${isAdminLoggedIn ? `
+              <div class="card-admin-actions">
+                <button type="button" class="btn-outline btn-sm" onclick="startEditDesign('${item.id}')">Edit</button>
+                <button type="button" class="btn-danger btn-sm" onclick="deleteDesign('${item.id}')">Delete</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    // Admin-Only Login Flow
+    function onAdminButtonClick() {
+      if (isAdminLoggedIn) {
+        const panel = document.getElementById("adminPanel");
+        panel.classList.toggle("open");
+      } else {
+        document.getElementById("loginErr").textContent = "";
+        document.getElementById("otpHint").textContent = "";
+        document.getElementById("adminModal").classList.add("open");
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function sendDemoOtp() {
+      const phone = document.getElementById("adminPhone").value.trim();
+      const errEl = document.getElementById("loginErr");
+      const hintEl = document.getElementById("otpHint");
+      errEl.textContent = "";
+
+      if (!/^\d{10}$/.test(phone)) {
+        errEl.textContent = "कृपया सही 10-अंकों का मोबाइल नंबर डालें।";
+        return;
+      }
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("adminOtp").value = generatedOtp;
+      hintEl.textContent = `Demo OTP भेजा गया: ${generatedOtp}`;
+    }
+
+    function verifyAdminLogin() {
+      const phone = document.getElementById("adminPhone").value.trim();
+      const otp = document.getElementById("adminOtp").value.trim();
+      const pass = document.getElementById("adminSpecialPass").value;
+      const errEl = document.getElementById("loginErr");
+
+      if (!/^\d{10}$/.test(phone)) {
+        errEl.textContent = "10-अंकों का मोबाइल नंबर ज़रूरी है।";
+        return;
+      }
+      if (!generatedOtp || otp !== generatedOtp) {
+        errEl.textContent = "सही OTP डालें (पहले 'OTP भेजें' दबाएं)।";
+        return;
+      }
+      if (pass !== state.adminPassword) {
+        errEl.textContent = "Special Admin Password गलत है।";
+        return;
+      }
+
+      isAdminLoggedIn = true;
+      closeAdminModal();
+      document.getElementById("adminBtn").textContent = "Admin Panel";
+      document.getElementById("adminPanel").classList.add("open");
+      renderAll();
+      showToast("Admin Mode चालू हो गया");
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      generatedOtp = "";
+      document.getElementById("adminOtp").value = "";
+      document.getElementById("adminSpecialPass").value = "";
+      document.getElementById("adminPanel").classList.remove("open");
+      document.getElementById("adminBtn").textContent = "Admin Login";
+      resetDesignForm();
+      renderCatalog();
+      showToast("Admin Logout हो गया");
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".admin-tab").forEach(el => {
+        el.style.display = el.id === tabId ? "block" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+    }
+
+    function renderAdminCategorySelect() {
+      const sel = document.getElementById("designCategory");
+      sel.innerHTML = state.categories
+        .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join("");
+    }
+
+    function renderAdminCategoryTags() {
+      const box = document.getElementById("adminCatList");
+      box.innerHTML = "";
+      state.categories.forEach(cat => {
+        const tag = document.createElement("span");
+        tag.className = "cat-tag";
+        tag.innerHTML = `
+          <span>${escapeHtml(cat)}</span>
+          ${state.categories.length > 1
+            ? `<button type="button" class="btn-danger btn-sm" style="padding:2px 6px;font-size:0.72rem;" onclick="removeCategory('${escapeJs(cat)}')">×</button>`
+            : ""}
+        `;
+        box.appendChild(tag);
+      });
+    }
+
+    function escapeJs(str) {
+      return String(str).replaceAll("\", "\\").replaceAll("'", "\'");
+    }
+
+    async function addCategory() {
+      const input = document.getElementById("newCatInput");
+      const name = input.value.trim();
+      if (!name) return;
+      if (state.categories.some(c => c.toLowerCase() === name.toLowerCase())) {
+        showToast("यह कैटेगरी पहले से मौजूद है");
+        return;
+      }
+      const next = structuredClone(state);
+      next.categories.push(name);
+      input.value = "";
+      await persistState(next, `नई कैटेगरी "${name}" जुड़ी`);
+    }
+
+    async function removeCategory(cat) {
+      if (state.categories.length <= 1) return;
+      const next = structuredClone(state);
+      next.categories = next.categories.filter(c => c !== cat);
+      const fallbackCat = next.categories[0];
+      next.designs.forEach(d => {
+        if (d.category === cat) d.category = fallbackCat;
+      });
+      if (selectedCategory === cat) selectedCategory = "All";
+      await persistState(next, `"${cat}" कैटेगरी हटाई गई`);
+    }
+
+    function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveDesign(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editDesignId").value;
+      const title = document.getElementById("designTitle").value.trim();
+      const category = document.getElementById("designCategory").value;
+      const fileInput = document.getElementById("designPhoto");
+      const msgEl = document.getElementById("designMsg");
+      msgEl.textContent = "";
+
+      const next = structuredClone(state);
+      let imageData = null;
+
+      if (fileInput.files && fileInput.files[0]) {
+        imageData = await compressImageFile(fileInput.files[0]);
+      }
+
+      if (editId) {
+        const target = next.designs.find(d => d.id === editId);
+        if (!target) return;
+        target.title = title;
+        target.category = category;
+        if (imageData) target.image = imageData;
+        target.updatedAt = Date.now();
+        resetDesignForm();
+        await persistState(next, "डिज़ाइन अपडेट हो गया!");
+      } else {
+        if (!imageData) {
+          msgEl.className = "msg err";
+          msgEl.textContent = "कृपया एक फ़ोटो चुनें।";
+          return;
+        }
+        next.designs.unshift({
+          id: "d-" + Date.now(),
+          title,
+          category,
+          image: imageData,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        });
+        resetDesignForm();
+        await persistState(next, "नई फ़ोटो कैटलॉग में जुड़ गई!");
+      }
+    }
+
+    function startEditDesign(id) {
+      const item = state.designs.find(d => d.id === id);
+      if (!item) return;
+      switchTab("tabPhoto");
+      document.getElementById("editDesignId").value = item.id;
+      document.getElementById("designTitle").value = item.title;
+      document.getElementById("designCategory").value = item.category;
+      document.getElementById("saveDesignBtn").textContent = "बदलाव सेव करें";
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetDesignForm() {
+      document.getElementById("editDesignId").value = "";
+      document.getElementById("designTitle").value = "";
+      document.getElementById("designPhoto").value = "";
+      document.getElementById("saveDesignBtn").textContent = "फ़ोटो सेव करें";
+      document.getElementById("designMsg").textContent = "";
+    }
+
+    async function deleteDesign(id) {
+      const next = structuredClone(state);
+      next.designs = next.designs.filter(d => d.id !== id);
+      await persistState(next, "डिज़ाइन हटा दिया गया");
+    }
+
+    async function saveBranding() {
+      const nameVal = document.getElementById("brandNameInput").value.trim();
+      const logoFile = document.getElementById("brandLogoInput").files[0];
+      const msgEl = document.getElementById("brandMsg");
+
+      const next = structuredClone(state);
+      if (nameVal) next.brandName = nameVal;
+      if (logoFile) {
+        next.brandLogo = await compressImageFile(logoFile, 320, 0.8);
+      }
+      document.getElementById("brandLogoInput").value = "";
+      await persistState(next, "Logo और नाम अपडेट हो गया");
+      msgEl.className = "msg ok";
+      msgEl.textContent = "सेव हो गया।";
+    }
+
+    async function updateAdminPassword() {
+      const newPass = document.getElementById("newAdminPass").value.trim();
+      const msgEl = document.getElementById("passMsg");
+      if (newPass.length < 4) {
+        msgEl.className = "msg err";
+        msgEl.textContent = "पासवर्ड कम से कम 4 अक्षरों का हो।";
+        return;
+      }
+      const next = structuredClone(state);
+      next.adminPassword = newPass;
+      document.getElementById("newAdminPass").value = "";
+      await persistState(next, "Special Admin Password बदल गया");
+      msgEl.className = "msg ok";
+      msgEl.textContent = "नया पासवर्ड सक्रिय है।";
+    }
+
+    // Optional Firebase Firestore real-time sync across all devices
+    function saveFirebaseConfig() {
+      const raw = document.getElementById("firebaseConfigInput").value.trim();
+      const fbMsg = document.getElementById("fbMsg");
+      try {
+        const cfg = JSON.parse(raw);
+        if (!cfg.apiKey || !cfg.projectId) throw new Error("Missing fields");
+        localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+        fbMsg.className = "msg ok";
+        fbMsg.textContent = "Firebase कॉन्फ़िगरेशन सेव हो गया, कनेक्ट हो रहा है...";
+        initFirebaseIfConfigured(cfg);
+      } catch {
+        fbMsg.className = "msg err";
+        fbMsg.textContent = "कृपया वैध Firebase Config JSON डालें।";
+      }
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function initFirebaseIfConfigured(explicitCfg) {
+      let cfg = explicitCfg;
+      if (!cfg) {
+        try {
+          const saved = localStorage.getItem(FB_CFG_KEY);
+          if (saved) cfg = JSON.parse(saved);
+        } catch {}
+      }
+      if (!cfg || !cfg.projectId) return;
+
+      try {
+        await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+        await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(cfg);
+        }
+        const db = window.firebase.firestore();
+        firestoreDocRef = db.collection("rap_a1_ms_steel").doc("catalog_state");
+        document.getElementById("syncStatus").textContent = "Live Cloud Sync";
+
+        if (firestoreUnsub) firestoreUnsub();
+        initialSnapshotDone = false;
+
+        firestoreUnsub = firestoreDocRef.onSnapshot(doc => {
+          if (!doc.exists) {
+            firestoreDocRef.set(state);
+            initialSnapshotDone = true;
+            return;
+          }
+          const remote = doc.data();
+          const prevUpdated = state.lastUpdatedAt || 0;
+          state = {
+            ...structuredClone(DEFAULT_STATE),
+            ...remote,
+            categories: Array.isArray(remote.categories) && remote.categories.length
+              ? remote.categories
+              : structuredClone(DEFAULT_STATE.categories),
+            designs: Array.isArray(remote.designs) ? remote.designs : []
+          };
+          saveLocalState(state);
+          renderAll();
+
+          if (initialSnapshotDone && (remote.lastUpdatedAt || 0) > prevUpdated && !isAdminLoggedIn) {
+            showCustomerUpdateBanner("नया फ़ोटो/कैटलॉग अपडेट हुआ है! ताज़ा डिज़ाइन नीचे दिख रहे हैं।");
+          }
+          initialSnapshotDone = true;
+        });
+      } catch (e) {
+        console.error(e);
+        document.getElementById("syncStatus").textContent = "Local Mode";
+      }
+    }
+
+    function showCustomerUpdateBanner(text) {
+      document.getElementById("liveBannerText").textContent = text;
+      document.getElementById("liveBanner").classList.add("show");
+    }
+
+    function dismissBanner() {
+      document.getElementById("liveBanner").classList.remove("show");
+    }
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    renderAll();
+    initFirebaseIfConfigured();
+  </script>
+</body>
+</html>
