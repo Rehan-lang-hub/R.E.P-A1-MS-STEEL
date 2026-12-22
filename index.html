@@ -397,6 +397,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <a id="headerPhoneLink" href="tel:9734820540" class="sync-pill" style="color:#fff;text-decoration:none;font-weight:700;">📞 9734820540</a>
         <span id="syncStatus" class="sync-pill">Local Mode</span>
         <button id="adminBtn" type="button" class="btn-light btn-sm" onclick="onAdminButtonClick()">
           Admin Login
@@ -466,6 +467,10 @@
             <input id="brandNameInput" type="text" />
           </div>
           <div class="field">
+            <label for="brandPhoneInput">संपर्क फ़ोन नंबर (10 अंक)</label>
+            <input id="brandPhoneInput" type="tel" maxlength="10" placeholder="9734820540" />
+          </div>
+          <div class="field">
             <label for="brandLogoInput">नया Logo / DP अपलोड करें</label>
             <input id="brandLogoInput" type="file" accept="image/*" />
           </div>
@@ -514,9 +519,14 @@
       <p>कस्टमर के लिए लॉगिन ज़रूरी नहीं है। यह लॉगिन केवल Admin के लिए है।</p>
 
       <div class="field">
+        <label for="adminEmail">Admin ईमेल</label>
+        <input id="adminEmail" type="email" placeholder="admin@rapsteel.in" />
+      </div>
+
+      <div class="field">
         <label for="adminPhone">Admin मोबाइल नंबर (10 अंक)</label>
         <div class="otp-row">
-          <input id="adminPhone" type="tel" maxlength="10" placeholder="9876543210" />
+          <input id="adminPhone" type="tel" maxlength="10" value="9734820540" placeholder="9734820540" />
           <button type="button" class="btn-outline btn-sm" onclick="sendDemoOtp()">OTP भेजें</button>
         </div>
       </div>
@@ -529,8 +539,8 @@
       </div>
 
       <div class="field">
-        <label for="adminSpecialPass">Special Admin Password (Default: RAP123)</label>
-        <input id="adminSpecialPass" type="password" placeholder="RAP123" />
+        <label for="adminSpecialPass">Special Admin Password</label>
+        <input id="adminSpecialPass" type="password" placeholder="Admin password दर्ज करें" />
       </div>
 
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
@@ -551,6 +561,7 @@
     const DEFAULT_STATE = {
       brandName: "R.A.P A1 MS Steel",
       brandLogo: "",
+      contactPhone: "9734820540",
       adminPassword: "RAP123",
       categories: ["Gate", "Railing", "Chhajja", "Window"],
       lastUpdatedAt: Date.now(),
@@ -652,12 +663,19 @@
         renderAdminCategorySelect();
         renderAdminCategoryTags();
         document.getElementById("brandNameInput").value = state.brandName;
+        document.getElementById("brandPhoneInput").value = state.contactPhone || "9734820540";
       }
     }
 
     function renderBrand() {
       document.title = `${state.brandName} - Catalog`;
       document.getElementById("brandName").textContent = state.brandName;
+      const phoneVal = (state.contactPhone || "9734820540").replace(/\D/g, "").slice(0, 10) || "9734820540";
+      const phoneLink = document.getElementById("headerPhoneLink");
+      if (phoneLink) {
+        phoneLink.textContent = `📞 ${phoneVal}`;
+        phoneLink.href = `tel:${phoneVal}`;
+      }
       const logoBox = document.getElementById("brandLogoBox");
       if (state.brandLogo) {
         logoBox.innerHTML = `<img src="${state.brandLogo}" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" />`;
@@ -980,16 +998,20 @@
 
     async function saveBranding() {
       const nameVal = document.getElementById("brandNameInput").value.trim();
+      const phoneVal = document.getElementById("brandPhoneInput").value.replace(/\D/g, "").slice(0, 10);
       const logoFile = document.getElementById("brandLogoInput").files[0];
       const msgEl = document.getElementById("brandMsg");
 
       const next = structuredClone(state);
       if (nameVal) next.brandName = nameVal;
+      if (phoneVal.length === 10) {
+        next.contactPhone = phoneVal;
+      }
       if (logoFile) {
         next.brandLogo = await compressImageFile(logoFile, 320, 0.8);
       }
       document.getElementById("brandLogoInput").value = "";
-      await persistState(next, "Logo और नाम अपडेट हो गया");
+      await persistState(next, "Logo, नाम और फ़ोन नंबर अपडेट हो गया");
       msgEl.className = "msg ok";
       msgEl.textContent = "सेव हो गया।";
     }
